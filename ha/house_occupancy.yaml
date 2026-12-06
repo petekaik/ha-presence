@@ -1,0 +1,44 @@
+# Is the house in use? One signal for every house-maintenance automation (purifier, humidifier, vacuum …).
+# In use = a resident is home (zone.home), or any entity labelled `house_presence` is active (indoor motion,
+# TV on), held for house_in_use_hold_min so guests sitting still still count. Membership is the label, not code:
+# label a new motion/presence sensor or TV `house_presence` and it counts.
+# Matkalla (away on a trip) = residents gone for longer than an evening: maintenance that is fine in an empty house
+# (vacuuming) may run then. Set by hand, by The assistant, or automatically once the house has been unused for
+# house_trip_after_hours; cleared when a resident comes home.
+
+input_boolean:
+  talo_matkalla:
+    name: Talo · Matkalla
+    icon: mdi:bag-suitcase
+
+template:
+  - binary_sensor:
+      - name: Talo · Käytössä
+        unique_id: house_in_use
+        default_entity_id: binary_sensor.talo_kaytossa
+        device_class: occupancy
+        state: >-
+          {{ states('zone.home') | int(0) > 0
+             or label_entities('house_presence') | select('is_state', ['on', 'playing']) | list | count > 0 }}
+        delay_off: "{{ (states('input_number.house_in_use_hold_min') | int(60)) * 60 }}"
+
+automation:
+  - id: house_trip
+    alias: Talo · Matkalla
+    description: >-
+      L3: the house unused for house_trip_after_hours (12) = residents are on a trip: Talo · Matkalla on. Off when a
+      resident comes home. The assistant or Resident A can set it earlier (e.g. leaving for the weekend at 17).
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.talo_kaytossa
+        to: "off"
+        for: {hours: "{{ states('input_number.house_trip_after_hours') | int(12) }}"}
+        id: "on"
+      - trigger: numeric_state
+        entity_id: zone.home
+        above: 0
+        id: "off"
+    actions:
+      - action: "input_boolean.turn_{{ trigger.id }}"
+        target: {entity_id: input_boolean.talo_matkalla}

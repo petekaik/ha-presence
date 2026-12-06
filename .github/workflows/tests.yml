@@ -1,0 +1,12 @@
+name: Tests
+on: [pull_request, push]
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install websocket-client==1.8.0 cryptography==44.0.0   # same pins as ble_collector/Dockerfile
+      - run: python3 ble_collector/test_collector.py
+      - run: python3 ble_collector/test_accuracy.py
