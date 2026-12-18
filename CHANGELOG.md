@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- README: room-level hit rate updated to 44.2 % (302 of 684 labels, 2026-11-22 to 2026-12-09), from 41.7 %
+  (260 of 624, to 2026-12-04).
+
 ## 0.1.0 (2026-12-06)
 
 First public release, exported from the private home repository.

@@ -19,10 +19,10 @@ pressed in.
 
 | Measure | Value | Source |
 |---|---|---|
-| Room-level hit rate of Bermuda's room pick | 41.7 % (260 of 624 labels) | [accuracy.py](https://github.com/petekaik/ha-presence/blob/d959a26c5033ca69866beb27b4ae072bbf02153b/ble_collector/accuracy.py) |
+| Room-level hit rate of Bermuda's room pick | 44.2 % (302 of 684 labels) | [accuracy.py](https://github.com/petekaik/ha-presence/blob/@SHA@/ble_collector/accuracy.py) |
 
-41.7 % is the share of labelled room events where Bermuda named the same room as the switch that
-was pressed, measured 2026-11-22 to 2026-12-04 with one resident home. The scorer counts a label
+44.2 % is the share of labelled room events where Bermuda named the same room as the switch that
+was pressed, measured 2026-11-22 to 2026-12-09 with one resident home. The scorer counts a label
 only when exactly one resident was home, because with more than one it cannot tell whose hand
 pressed the switch. Labels from the entrance and the yards always count as misses, because Bermuda
 has no area there. The number is the baseline that a later offset fit has to beat. The database is
@@ -52,7 +52,7 @@ pinned in the Dockerfile. The scorer test needs only the standard library.
 The aim is a presence system that tunes itself: the scorer above measures each change, a fit adjusts
 Bermuda's per-listener offsets against the labelled events, and an LLM agent proposes the next change
 and reads the result. None of that tuning runs yet. Today the repo collects data and measures. The
-41.7 % figure is the baseline the first tuning round has to beat, and this README will report each
+44.2 % figure is the baseline the first tuning round has to beat, and this README will report each
 round's measured result.
 
 ## How it was made
