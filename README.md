@@ -19,7 +19,7 @@ pressed in.
 
 | Measure | Value | Source |
 |---|---|---|
-| Room-level hit rate of Bermuda's room pick | 44.2 % (302 of 684 labels) | [accuracy.py](https://github.com/petekaik/ha-presence/blob/@SHA@/ble_collector/accuracy.py) |
+| Room-level hit rate of Bermuda's room pick | 44.2 % (302 of 684 labels) | [accuracy.py](https://github.com/petekaik/ha-presence/blob/4e7be2aad18a1d0fc520d0b52b6d5b77dd276124/ble_collector/accuracy.py) |
 
 44.2 % is the share of labelled room events where Bermuda named the same room as the switch that
 was pressed, measured 2026-11-22 to 2026-12-09 with one resident home. The scorer counts a label
